@@ -82,7 +82,7 @@ app.post('/api/apply', rateLimit, upload.single('resume'), async (req, res) => {
     await transporter.sendMail({
       from: MAIL_FROM || SMTP_USER,
       to: COMPANY_EMAIL,
-      replyTo: `"${data.name.replace(/"/g, '')}" <${data.email}>`,
+      replyTo: { name: data.name, address: data.email },
       subject: mail.subject,
       text: mail.text,
       html: mail.html,
@@ -119,7 +119,7 @@ app.post('/api/contact', rateLimit, express.json({ limit: '20kb' }), async (req,
     await transporter.sendMail({
       from: MAIL_FROM || SMTP_USER,
       to: COMPANY_EMAIL,
-      replyTo: `"${data.name.replace(/"/g, '')}" <${data.email}>`,
+      replyTo: { name: data.name, address: data.email },
       subject: mail.subject,
       text: mail.text,
       html: mail.html,

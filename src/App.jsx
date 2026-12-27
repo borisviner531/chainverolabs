@@ -81,7 +81,7 @@ function Logo({ onClick }) {
     <div className="logo" onClick={onClick} role="link" aria-label="Chainvero Labs home">
       <LogoMark />
       <span className="logo-word">
-        <b>ChainVero</b> <i>Labs</i>
+        <b>CHAINVERO</b> <i>LABS</i>
       </span>
     </div>
   )
@@ -116,7 +116,7 @@ function ContactModal({ onClose }) {
     e.preventDefault()
     const errs = {}
     if (f.name.trim().length < 2) errs.name = 'Please enter your name.'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) errs.email = 'Please enter a valid email.'
+    if (!/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(f.email.trim())) errs.email = 'Please enter a valid email.'
     if (f.message.trim().length < 10) errs.message = 'Please tell us a little about your project.'
     setErrors(errs)
     if (Object.keys(errs).length) return setBanner('Please check the highlighted fields.')

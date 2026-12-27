@@ -1,5 +1,7 @@
 export const MAX_FILE_BYTES = 5 * 1024 * 1024
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// Deliberately stricter than RFC 5322: excludes '"', '<', '>', ',', '(', ')', ';', ':', '\\'
+// and whitespace, since those characters can break the Reply-To/To header we build from this value.
+const EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/
 const ALLOWED_EXT = ['.pdf', '.doc', '.docx']
 
 const clean = (v) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim() : '')
