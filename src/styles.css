@@ -1496,3 +1496,25 @@
     .pj-card p { font-size: 0.85rem; color: #98a7c6; line-height: 1.55; margin: 0 4px 4px; }
     @media (max-width: 900px) { .pj-hero { grid-template-columns: 1fr; } .pj-copy { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); } }
     .sv-stat { font-style: normal; font-size: 0.82rem; font-weight: 600; padding: 7px 14px; border-radius: 30px; background: rgba(110, 231, 255, 0.12); color: #7fe9ff; }
+
+    /* ===== About: Our office ===== */
+    .office-card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; border-radius: 24px; overflow: hidden; background: #0f1322; border: 1px solid rgba(110, 231, 255, 0.16); box-shadow: 0 34px 80px -46px #000; }
+    .office-photo { min-height: 320px; background: #070b1c; }
+    .office-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .office-info { padding: clamp(26px, 3.2vw, 40px); background: linear-gradient(160deg, #161c38, #0c1020); display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+    .office-info h3 { font-size: 1.3rem; }
+    .office-info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .office-info li { display: flex; gap: 14px; align-items: flex-start; color: #c9d4ee; line-height: 1.5; font-size: 0.95rem; }
+    .office-info li > i { color: #6ee7ff; width: 18px; margin-top: 3px; text-align: center; }
+    .office-info li a { color: #dbe6ff; text-decoration: none; } .office-info li a:hover { color: #6ee7ff; }
+    .office-info .btn { align-self: flex-start; margin-top: 6px; text-decoration: none; }
+    @media (max-width: 760px) { .office-card { grid-template-columns: 1fr; } .office-photo { min-height: 220px; } }
+
+    /* ===== Home hero: background video ===== */
+    .xl-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .xl-hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7, 9, 18, 0.94) 0%, rgba(7, 9, 18, 0.78) 45%, rgba(7, 9, 18, 0.35) 100%); }
+
+    /* ===== About: culture quote ===== */
+    .culture-quote { max-width: 760px; margin: 0 auto 44px; padding: 28px clamp(22px, 3vw, 38px); border-radius: 20px; background: linear-gradient(160deg, rgba(110, 231, 255, 0.08), rgba(139, 92, 246, 0.06)); border: 1px solid rgba(110, 231, 255, 0.18); text-align: center; }
+    .culture-quote p { font-size: clamp(1.02rem, 1.6vw, 1.18rem); line-height: 1.7; color: #e3eaff; font-style: italic; margin: 0 0 14px; }
+    .culture-quote cite { font-style: normal; font-size: 0.88rem; color: #7fe9ff; font-weight: 600; }

@@ -384,22 +384,22 @@ export const VALUES = [
   {
     icon: 'fa-lock-open',
     title: 'Open by default',
-    text: 'We share our process, roadmaps and post-mortems with clients. Transparency is how trust is earned.',
+    text: 'We show clients our half-finished work, our mistakes and our post-mortems, not just the highlight reel. Trust is built in the messy middle, not the polished demo.',
   },
   {
     icon: 'fa-shield-alt',
     title: 'Security first',
-    text: 'We slow down for anything that touches user funds or data. Every change gets a second pair of eyes.',
+    text: 'Somewhere behind every contract and agent we build is a person trusting us with money or data they cannot afford to lose. We slow down for that, every time, no exceptions.',
   },
   {
     icon: 'fa-rocket',
     title: 'Ship, then iterate',
-    text: 'Small, frequent releases beat big-bang launches. We learn in production, with guardrails.',
+    text: 'We would rather ship something small and real on Friday than something perfect that never leaves the slide deck. We learn in production, with guardrails, and we tell you what we learned.',
   },
   {
     icon: 'fa-hands-helping',
     title: 'Own it together',
-    text: 'No silos between engineering, AI and design. Ownership is shared and credit is too.',
+    text: 'When something breaks at 2am, nobody asks whose team it was. We show up for each other the same way we show up for clients, and we celebrate wins as one team, not as departments.',
   },
   {
     icon: 'fa-graduation-cap',
@@ -580,10 +580,10 @@ export const ABOUT_STORY = [
 /* Placeholder company details: replace with your real address, phone and email. */
 export const COMPANY = {
   name: 'Chainvero Labs',
-  address: ['100 Market Street, Suite 400', 'San Francisco, CA 94105', 'United States'],
-  phone: '+1 (415) 555-0142',
-  email: 'hello@chainverolabs.com',
-  hours: 'Mon to Fri, 9:00 to 18:00 (PT)',
+  address: ['Dammstrasse 16', '6300 Zug', 'Switzerland'],
+  phone: '+41 79 555 01 29',
+  email: 'info@chainverolabs.com',
+  hours: 'Mon to Fri, 9:00 to 18:00 (CET)',
 }
 
 /* Services (blockchain + AI agency). Used by the Home grid and the Services page. */

@@ -52,17 +52,27 @@ const parseHash = () => {
 /* ---------- Logo (same mark as /logo.svg and the favicon) ---------- */
 function LogoMark({ size = 40 }) {
   return (
-    <svg className="logo-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+    <svg className="logo-mark" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
-        <linearGradient id="lmGrad" x1="6" y1="6" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#6ee7ff" />
-          <stop offset="1" stopColor="#8b5cf6" />
+        <linearGradient id="rgLeft" x1="15" y1="71" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#8fefff" />
+          <stop offset="1" stopColor="#2f9cff" />
+        </linearGradient>
+        <linearGradient id="rgRight" x1="85" y1="29" x2="50" y2="70" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#4a7bff" />
+          <stop offset="1" stopColor="#1b3fd6" />
+        </linearGradient>
+        <linearGradient id="rgTop" x1="15" y1="29" x2="85" y2="29" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#3350d0" />
+          <stop offset="1" stopColor="#1a1f72" />
         </linearGradient>
       </defs>
-      <path d="M24 4.5 41 14.2v19.6L24 43.5 7 33.8V14.2z" fill="url(#lmGrad)" stroke="url(#lmGrad)" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M31.2 17.2A10 10 0 1 0 31.2 30.8" fill="none" stroke="#0a0b0f" strokeWidth="4.2" strokeLinecap="round" />
-      <circle cx="31.6" cy="17" r="2.3" fill="#0a0b0f" />
-      <circle cx="31.6" cy="31" r="2.3" fill="#0a0b0f" />
+      <path d="M50 8 85 29 50 50 15 29z" fill="url(#rgTop)" />
+      <path d="M15 29 50 50 50 92 15 71z" fill="url(#rgLeft)" />
+      <path d="M50 50 85 29 85 71 50 92z" fill="url(#rgRight)" />
+      <path d="M50 30 66.66 40 66.66 60 50 70 33.34 60 33.34 40z" fill="#0a1020" />
+      <path d="M50 8 15 29 15 71 50 92 85 71 85 29z M50 30 33.34 40 33.34 60 50 70 66.66 60 66.66 40z" fill="none" stroke="#0a1020" strokeOpacity="0.4" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M50 8 85 29 M15 29 50 50 M15 71 50 92" stroke="#bdeeff" strokeOpacity="0.55" strokeWidth="1.2" fill="none" strokeLinecap="round" />
     </svg>
   )
 }
@@ -71,7 +81,7 @@ function Logo({ onClick }) {
     <div className="logo" onClick={onClick} role="link" aria-label="Chainvero Labs home">
       <LogoMark />
       <span className="logo-word">
-        <b>CHAINVERO</b> <i>LABS</i>
+        <b>ChainVero</b> <i>Labs</i>
       </span>
     </div>
   )
@@ -240,6 +250,17 @@ function Home({ go }) {
   return (
     <>
       <section className="xl-hero">
+        <video
+          className="xl-hero-video"
+          src="https://videos.pexels.com/video-files/8716873/8716873-uhd_2560_1440_25fps.mp4"
+          poster="/images/hero-bg.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+        />
+        <div className="xl-hero-scrim" />
         <div className="container xl-hero-inner">
           <div className="xl-eyebrow">Blockchain and AI agency</div>
           <h1>Blockchain systems for real operations</h1>
@@ -360,7 +381,7 @@ function ProjectPage({ index, go, openProject }) {
           </ul>
           <div className="pj-actions">
             <em className="sv-stat">{s.stat}</em>
-            <a href="/api/project-download" className="btn btn-primary" onClick={openContact}>
+            <a className="btn btn-primary" onClick={openContact}>
               <i className="fas fa-paper-plane" /> Start a project
             </a>
             <a className="btn btn-outline" onClick={() => go('services')}>
@@ -631,10 +652,20 @@ function CultureSection() {
           How we <span className="gradient-text">work and live</span>
         </h2>
         <p className="section-sub">
-          We are a remote-first team who believe great infrastructure is built by people who feel
-          trusted.
+          We are scattered across 32 countries and we still show up for each other. Great infrastructure
+          is built by people who feel trusted, not watched, and who are allowed to be tired, honest and
+          still proud of the work.
         </p>
       </div>
+
+      <blockquote className="culture-quote">
+        <p>
+          "Our best week this year wasn't a launch, it was the week a junior engineer caught a bug that
+          would have cost a client real money, and three people dropped what they were doing to help her
+          fix it before anyone even asked. That's the company we're trying to build."
+        </p>
+        <cite>Daniel Brooks, Co-founder &amp; CEO</cite>
+      </blockquote>
 
       <div className="stats-section">
         {CULTURE_STATS.map(([n, l]) => (
@@ -682,6 +713,7 @@ function About({ go }) {
     ['culture', 'Culture', 'fa-heart'],
     ['clients', 'Clients', 'fa-handshake'],
     ['achievements', 'Achievements', 'fa-trophy'],
+    ['office', 'Our office', 'fa-map-marker-alt'],
   ]
   return (
     <div className="container">
@@ -705,6 +737,7 @@ function About({ go }) {
       <CultureSection />
       <ClientsSection />
       <AchievementsSection />
+      <OfficeSection />
 
       <div className="cta-banner">
         <h2 className="gradient-text">Come build with us</h2>
@@ -714,6 +747,57 @@ function About({ go }) {
         </a>
       </div>
     </div>
+  )
+}
+
+/* ---------- Office ---------- */
+function OfficeSection() {
+  const mapQuery = encodeURIComponent(COMPANY.address.join(', '))
+  return (
+    <section id="about-office" className="about-section">
+      <div className="section-header">
+        <div className="section-tag">// Our office</div>
+        <h2 className="section-title">
+          Where we <span className="gradient-text">build</span>
+        </h2>
+        <p className="section-sub">Our home base, on the lake in Zug, Switzerland.</p>
+      </div>
+
+      <div className="office-card">
+        <div className="office-photo">
+          <img src="/images/office.jpg" alt="Chainvero Labs office in Zug, Switzerland" loading="lazy" />
+        </div>
+        <div className="office-info">
+          <h3>{COMPANY.name}</h3>
+          <ul>
+            <li>
+              <i className="fas fa-building" />
+              <span>{COMPANY.address.map((l) => <span key={l}>{l}<br /></span>)}</span>
+            </li>
+            <li>
+              <i className="fas fa-phone" />
+              <a href={`tel:${COMPANY.phone.replace(/[^+\d]/g, '')}`}>{COMPANY.phone}</a>
+            </li>
+            <li>
+              <i className="fas fa-envelope" />
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            </li>
+            <li>
+              <i className="fas fa-clock" />
+              <span>{COMPANY.hours}</span>
+            </li>
+          </ul>
+          <a
+            className="btn btn-outline"
+            href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <i className="fas fa-directions" /> Open in Maps
+          </a>
+        </div>
+      </div>
+    </section>
   )
 }
 
