@@ -851,7 +851,7 @@
     }
 
     /* ---------- FORM STATES ---------- */
-    .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .hp { display: none !important; }
     .field-error { color: #ff8a9b; font-size: 0.8rem; font-weight: 500; }
     .form-error {
       display: flex; gap: 10px; align-items: flex-start;
@@ -1392,7 +1392,7 @@
     .ct-field.has-error input, .ct-field.has-error textarea { border-color: #ff7a90; }
     .ct-field em { font-style: normal; color: #ff9aaa; font-size: 0.78rem; }
     .ct-banner { padding: 11px 14px; border-radius: 12px; margin-bottom: 16px; background: rgba(255, 90, 120, 0.12); border: 1px solid rgba(255, 90, 120, 0.4); color: #ffb3c0; font-size: 0.9rem; }
-    .ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .ct-hp { display: none !important; }
     .ct-done { text-align: center; padding: 50px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .ct-done > i { font-size: 3rem; color: #7be0a8; }
     .ct-done p { color: #a9b8d6; margin-bottom: 10px; }

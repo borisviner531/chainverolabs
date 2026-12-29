@@ -16,7 +16,7 @@ export function validateApplication(body = {}) {
     location: clean(body.location),
     link: clean(body.link),
     message: typeof body.message === 'string' ? body.message.trim() : '',
-    honeypot: clean(body.website),
+    honeypot: clean(body.hp_token),
   }
   const errors = {}
 
@@ -58,7 +58,7 @@ export function validateContact(body = {}) {
     email: clean(body.email).toLowerCase(),
     phone: clean(body.phone),
     message: typeof body.message === 'string' ? body.message.trim() : '',
-    honeypot: clean(body.website),
+    honeypot: clean(body.hp_token),
   }
   const errors = {}
   if (data.name.length < 2 || data.name.length > 100) errors.name = 'Please enter your name.'

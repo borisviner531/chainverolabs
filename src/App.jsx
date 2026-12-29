@@ -90,7 +90,7 @@ function Logo({ onClick }) {
 /* ---------- Contact modal ---------- */
 const ContactCtx = createContext(() => {})
 const API = import.meta.env.VITE_API_URL || ''
-const EMPTY = { name: '', email: '', phone: '', message: '', website: '' }
+const EMPTY = { name: '', email: '', phone: '', message: '', hp_token: '' }
 
 function ContactModal({ onClose }) {
   const [f, setF] = useState(EMPTY)
@@ -181,7 +181,7 @@ function ContactModal({ onClose }) {
                 <textarea rows={4} value={f.message} onChange={set('message')} />
                 {errors.message && <em>{errors.message}</em>}
               </label>
-              <input className="ct-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
+              <input className="ct-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="hp_token" value={f.hp_token} onChange={set('hp_token')} />
               <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
                 <i className="fas fa-paper-plane" /> {status === 'sending' ? 'Sending...' : 'Send message'}
               </button>
@@ -1029,7 +1029,7 @@ function ApplyForm({ job }) {
       <p className="apply-sub">Tell us a little about yourself. We read every application.</p>
       <input type="hidden" name="role" value={job.title} />
       {/* Honeypot: hidden from people, filled in by bots */}
-      <input className="hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input className="hp" type="text" name="hp_token" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <div className="field-row">
         <label className="field">
